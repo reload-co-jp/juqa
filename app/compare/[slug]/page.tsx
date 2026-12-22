@@ -69,7 +69,9 @@ export default async function ComparePage({ params }: Props) {
   const description = describe(title, c.summary)
 
   // 同じ植物を含む比較 → 同じカテゴリの比較 の順に関連づける
-  const others = comparisons.filter((x) => x.slug !== c.slug)
+  // （定義順で自分の次から並べ、どの比較ページにも均等にリンクが集まるようにする）
+  const index = comparisons.indexOf(c)
+  const others = [...comparisons.slice(index + 1), ...comparisons.slice(0, index)]
   const sharing = others.filter((x) => [x.a, x.b].some((id) => id === c.a || id === c.b))
   const sameCategory = others.filter((x) => x.category === c.category && !sharing.includes(x))
   const related = [...sharing, ...sameCategory].slice(0, 8)

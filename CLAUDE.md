@@ -54,7 +54,7 @@ Next.js App Router の静的エクスポート（`output: "export"`）。外部 
 | `/explore` | 植物を探す（入口一覧） |
 | `/seasons`, `/seasons/[season]` | 季節別一覧（spring/summer/autumn/winter） |
 | `/features`, `/features/[slug]` | 特徴別一覧（定義は `lib/collections.ts`） |
-| `/compare`, `/compare/[slug]` | 植物比較（定義は `lib/collections.ts`） |
+| `/compare`, `/compare/[slug]` | 植物比較（定義は `lib/comparisons.ts`） |
 | `/gallery` | フォトギャラリー |
 | `/flowers` | 開花カレンダー |
 | `/privacy`, `/credits` | プライバシーポリシー、写真の出典 |
