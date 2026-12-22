@@ -32,8 +32,8 @@ Next.js App Router の静的エクスポート（`output: "export"`）。外部 
 
 すべてのデータは `lib/data/` 以下に TypeScript 配列として定義。
 
-- `lib/data/plant.ts` — `Plant[]`（100種）
-- `lib/data/family.ts` — `Family[]`（38科）
+- `lib/data/plant.ts` — `Plant[]`（444種）
+- `lib/data/family.ts` — `Family[]`（112科）
 - `lib/data/quiz.ts` — `Quiz[]`
 - `lib/data/index.ts` — 上記を re-export
 - `lib/guide.ts` — 見分け方ガイドの決定木（`GuideNode[]` / `GuideResult[]`）
