@@ -3401,7 +3401,7 @@ export const plants: Plant[] = [
         caption: "花",
       },
     ],
-    tags: ["春開花", "草本", "雑草", "花弁5枚"],
+    tags: ["春開花", "草本", "雑草"],
     flower_colors: ["白"],
     similar_plant_ids: [371, 372],
   },
