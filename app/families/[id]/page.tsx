@@ -14,7 +14,8 @@ import { PlantGrid } from "components/elements/PlantCard"
 import { columns } from "lib/columns"
 import { SEASONS } from "lib/plants"
 import { color, radius } from "lib/theme"
-import { familyAioSummaryText, publisher, siteUrl } from "lib/seo"
+import { clampDescription } from "lib/utils"
+import { familyAioSummaryText, listOgImages, publisher, siteUrl } from "lib/seo"
 
 export function generateStaticParams() {
   return families.map((family) => ({ id: String(family.id) }))
@@ -27,10 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const familyPlants = plants.filter((p) => p.family_id === family.id)
   const pageUrl = `${siteUrl}/families/${family.id}/`
-  const description = `${family.name}（${family.classification}）の特徴と所属する植物${familyPlants.length}種を紹介します。${family.description}`
+  const examples = familyPlants.slice(0, 4).map((p) => p.japanese_name).join("・")
+  const description = clampDescription(
+    `${family.name}（${family.classification}）の特徴と、${examples}${familyPlants.length > 4 ? "など" : "の"}${familyPlants.length}種を写真つきで紹介します。${family.description}`,
+    140,
+  )
+  const title = `${family.name}の特徴と植物一覧（${familyPlants.length}種）`
+  const images = listOgImages(familyPlants)
 
   return {
-    title: `${family.name}の特徴と植物一覧`,
+    title,
     description,
     keywords: [
       family.name,
@@ -41,15 +48,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     alternates: { canonical: pageUrl },
     openGraph: {
-      title: `${family.name}の特徴と植物一覧`,
+      title,
       description,
       url: pageUrl,
       type: "article",
+      images,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${family.name}の特徴と植物一覧`,
+      title,
       description,
+      images,
     },
   }
 }

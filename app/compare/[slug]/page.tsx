@@ -9,6 +9,7 @@ import { COMPARISON_CATEGORIES, comparisons, comparisonTitle } from "lib/collect
 import { getFamily, plantById, plantPhoto } from "lib/plants"
 import { publisher, siteUrl } from "lib/seo"
 import { color, radius } from "lib/theme"
+import { clampDescription } from "lib/utils"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,13 +24,7 @@ const load = (slug: string) => {
 }
 
 /** 「〇〇と〇〇の違い。（結論）」を 120 字程度に収める */
-const describe = (title: string, summary: string) => {
-  const full = `${title}。${summary}`
-  if (full.length <= 120) return full
-  const cut = full.slice(0, 120)
-  const end = cut.lastIndexOf("。")
-  return end > 40 ? cut.slice(0, end + 1) : `${cut.slice(0, 119)}…`
-}
+const describe = (title: string, summary: string) => clampDescription(`${title}。${summary}`)
 
 const ogImage = (p: Plant) => (p.local_image_url ? `${siteUrl}${p.local_image_url}` : undefined)
 

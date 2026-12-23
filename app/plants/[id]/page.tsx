@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { FC, ReactNode } from "react"
 import Link from "next/link"
-import { redirect } from "next/navigation"
+import { permanentRedirect } from "next/navigation"
 import { plants, families, mergedPlantIds } from "lib/data"
 import {
   Breadcrumbs,
@@ -36,8 +36,9 @@ import {
   sameSeasonColorPlants,
   similarPlants,
 } from "lib/plants"
-import { plantAioSummaryText, plantSummary, publisher, siteUrl } from "lib/seo"
+import { hasBloomInfo, plantAioSummaryText, plantFaq, plantSummary, publisher, siteUrl } from "lib/seo"
 import { color, flowerSwatch, radius, seasonColor } from "lib/theme"
+import { clampDescription } from "lib/utils"
 
 type Props = {
   params: Promise<{ id: string }>
@@ -54,8 +55,11 @@ const ogImageOf = (plant: Plant) =>
 
 const metaDescription = (plant: Plant, family?: Family) => {
   const base = `${plant.japanese_name}（${plant.scientific_name}）は${family ? `${family.name}${plant.genus}の` : ""}植物。${plant.description[0]}`
+  const bloom = hasBloomInfo(plant, family)
+    ? `開花時期は${bloomSeasons(plant).map((s) => `${s.label}（${s.months}）`).join("・")}。`
+    : ""
   const point = plant.identification[0] ? `見分け方：${plant.identification[0]}。` : ""
-  return `${base}${point}`.slice(0, 160)
+  return clampDescription(`${base}${bloom}${point}`, 140)
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -63,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const mergedTo = mergedPlantIds[Number(id)]
   if (mergedTo)
     return {
-      robots: { index: false },
+      title: plantById.get(mergedTo)?.japanese_name,
       alternates: { canonical: `${siteUrl}/plants/${mergedTo}/` },
     }
   const plant = plantById.get(Number(id))
@@ -72,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const family = families.find((f) => f.id === plant.family_id)
   const description = metaDescription(plant, family)
   const pageUrl = `${siteUrl}/plants/${plant.id}/`
-  const title = `${plant.japanese_name}（${plant.scientific_name}）の特徴と見分け方`
+  const title = `${plant.japanese_name}とは？特徴・見分け方${hasBloomInfo(plant, family) ? "・開花時期" : ""}`
   const image = plant.image_url ? ogImageOf(plant) : undefined
 
   return {
@@ -116,7 +120,7 @@ const chipLink: React.CSSProperties = { minHeight: "2rem", fontSize: "0.8rem" }
 const PlantDetailPage: FC<Props> = async ({ params }) => {
   const { id } = await params
   const mergedTo = mergedPlantIds[Number(id)]
-  if (mergedTo) redirect(`/plants/${mergedTo}`)
+  if (mergedTo) permanentRedirect(`/plants/${mergedTo}/`)
   const plant = plantById.get(Number(id))
 
   if (!plant) {
@@ -131,6 +135,7 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
   const family = families.find((f) => f.id === plant.family_id)
   const pageUrl = `${siteUrl}/plants/${plant.id}/`
   const aioSummary = plantAioSummaryText(plant, family)
+  const faq = plantFaq(plant, family)
 
   const seasons = bloomSeasons(plant)
   const forms = growthForms(plant)
@@ -221,26 +226,11 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: `${plant.japanese_name}は何科の植物ですか？`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: family
-                ? `${plant.japanese_name}は${family.name}${plant.genus}の植物です。`
-                : `${plant.japanese_name}の科は未設定です。`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `${plant.japanese_name}の見分け方は？`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: plant.identification.join(" "),
-            },
-          },
-        ],
+        mainEntity: faq.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
       },
     ],
   }
@@ -450,6 +440,18 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
               </div>
             )}
           </Section>
+
+          {faq.length > 0 && (
+            <Section style={{ margin: "0 0 2.5rem" }} labelledBy="faq-title">
+              <SectionHeading id="faq-title" title={`${plant.japanese_name}のよくある質問`} />
+              {faq.map(({ q, a }) => (
+                <div key={q} style={{ padding: "0.9rem 0", borderBottom: `1px solid ${color.border}` }}>
+                  <h3 style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.6 }}>{q}</h3>
+                  <p style={{ margin: "0.35rem 0 0", fontSize: "0.95rem", lineHeight: 1.9, color: color.inkSoft }}>{a}</p>
+                </div>
+              ))}
+            </Section>
+          )}
         </div>
 
         {/* ---------- Side: related content ---------- */}

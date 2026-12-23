@@ -1,5 +1,6 @@
 import { columns } from "lib/columns"
 import { families, plants } from "lib/data"
+import { bloomSeasons } from "lib/plants"
 
 export const siteUrl = "https://juqa.reload.co.jp"
 export const siteName = "ジュカ！ (JuQa)"
@@ -11,6 +12,51 @@ export const publisher = {
 
 export const siteDescription =
   "街路樹・公園・山で見かける日本の植物を、写真・科・見分け方・開花時期から体系的に学べる植物学習サイト。"
+
+/** 一覧ページ用の OGP 画像。リストの先頭からローカル画像を持つ植物を使う */
+export const listOgImages = (list: Plant[]) => {
+  const plant = list.find((p) => p.local_image_url)
+  return plant
+    ? [{ url: `${siteUrl}${plant.local_image_url}`, alt: `${plant.japanese_name}の写真` }]
+    : []
+}
+
+const PLACE_TEXT: Partial<Record<PlantTag, string>> = {
+  街路樹: "街路樹",
+  公園: "公園や庭",
+  山: "山地",
+  雑草: "道ばたや空き地",
+}
+
+/** 花の時期を案内できる植物か（花をつけない裸子植物は除く） */
+export const hasBloomInfo = (plant: Plant, family?: Family) =>
+  family?.classification !== "裸子植物" && bloomSeasons(plant).length > 0
+
+/** 植物詳細ページの「よくある質問」。画面表示と FAQPage 構造化データの両方に使う */
+export const plantFaq = (plant: Plant, family?: Family) => {
+  const name = plant.japanese_name
+  const colors = plant.flower_colors ?? []
+  const places = plant.tags.flatMap((t) => PLACE_TEXT[t] ?? [])
+  const faq: { q: string; a: string }[] = []
+  if (family)
+    faq.push({
+      q: `${name}は何科の植物ですか？`,
+      a: `${name}は${family.name}${plant.genus}の${family.classification}です。学名は${plant.scientific_name}です。`,
+    })
+  if (hasBloomInfo(plant, family)) {
+    const when = bloomSeasons(plant).map((s) => `${s.label}（${s.months}ごろ）`).join("と")
+    faq.push({
+      q: `${name}の花が咲く時期はいつですか？`,
+      a: `${name}の開花時期は${when}です。${colors.length ? `花の色は${colors.join("・")}です。` : ""}`,
+    })
+  }
+  if (plant.distribution)
+    faq.push({
+      q: `${name}はどこで見られますか？`,
+      a: `${name}の分布は「${plant.distribution}」です。${places.length ? `主に${places.join("、")}で見られます。` : ""}`,
+    })
+  return faq
+}
 
 export const plantSummary = (plant: Plant, family?: Family) => ({
   name: plant.japanese_name,
