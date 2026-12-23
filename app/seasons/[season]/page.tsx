@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { CollectionView } from "components/elements/CollectionView"
 import { seasonPlants } from "lib/collections"
 import { SEASONS } from "lib/plants"
-import { siteUrl } from "lib/seo"
+import { listOgImages, siteUrl } from "lib/seo"
 
 type Props = { params: Promise<{ season: string }> }
 
@@ -22,12 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${s.label}に咲く花・植物一覧（${list.length}種）`
   const description = describe(s, list.length, list.slice(0, 4).map((p) => p.japanese_name))
   const url = `${siteUrl}/seasons/${s.key}/`
+  const images = listOgImages(list)
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, url, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   }
 }
 

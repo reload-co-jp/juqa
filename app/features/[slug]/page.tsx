@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { CollectionView } from "components/elements/CollectionView"
 import { activeFeatureCollections, featurePlants } from "lib/collections"
-import { siteUrl } from "lib/seo"
+import { listOgImages, siteUrl } from "lib/seo"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,12 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${c.title}一覧（${list.length}種）`
   const description = describe(c, list)
   const url = `${siteUrl}/features/${c.slug}/`
+  const images = listOgImages(list)
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, url, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   }
 }
 
