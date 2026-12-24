@@ -360,6 +360,9 @@ const Page = () => {
         <Link href="/columns/prefectural-trees-flowers" style={linkStyle}>
           関連コラム：都道府県の木・花一覧と、選ばれた植物の傾向 →
         </Link>
+        <Link href="/columns/university-company-plants" style={linkStyle}>
+          関連コラム：大学と企業のシンボルになった花と木 →
+        </Link>
         <Link href="/columns/tokyo-street-trees" style={linkStyle}>
           関連コラム：東京の街路樹と並木のおすすめスポット →
         </Link>
