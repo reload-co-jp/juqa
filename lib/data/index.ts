@@ -1,3 +1,5 @@
 export { plants, mergedPlantIds } from "./plant"
 export { quizzes } from "./quiz"
 export { families } from "./family"
+export { genera } from "./genus"
+export { orders } from "./order"

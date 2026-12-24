@@ -6,6 +6,32 @@ type Family = {
   classification: "裸子植物" | "被子植物"
 }
 
+type TaxonGroupId =
+  | "gymnosperms"
+  | "magnoliids"
+  | "monocots"
+  | "basal-eudicots"
+  | "rosids"
+  | "asterids"
+
+type Order = {
+  slug: string
+  name: string
+  scientific_name: string
+  group: TaxonGroupId
+  family_ids: number[]
+  description: string
+  characteristics: string[]
+}
+
+type Genus = {
+  slug: string
+  name: string
+  scientific_name: string
+  description: string
+  characteristics: string[]
+}
+
 type PlantTag =
   | "春開花"
   | "夏開花"

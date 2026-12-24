@@ -11,7 +11,7 @@ export const NAV_ITEMS = [
     href: "/explore",
     label: "植物を探す",
     match: (p: string) =>
-      ["/explore", "/families", "/features", "/compare", "/gallery", "/guide"].some((x) =>
+      ["/explore", "/families", "/orders", "/genera", "/features", "/compare", "/gallery", "/guide"].some((x) =>
         p.startsWith(x)
       ),
   },

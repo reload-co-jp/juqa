@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next"
-import { plants, families } from "lib/data"
+import { plants, families, genera, orders } from "lib/data"
 import { columns } from "lib/columns"
 import { activeFeatureCollections, comparisons } from "lib/collections"
 import { SEASONS, plantImages } from "lib/plants"
@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/`, priority: 1.0, changeFrequency: "weekly" },
     { url: `${siteUrl}/plants/`, priority: 0.9, changeFrequency: "weekly" },
     { url: `${siteUrl}/families/`, priority: 0.9, changeFrequency: "monthly" },
+    { url: `${siteUrl}/orders/`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${siteUrl}/genera/`, priority: 0.7, changeFrequency: "monthly" },
     { url: `${siteUrl}/flowers/`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${siteUrl}/quiz/photo/`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${siteUrl}/guide/`, priority: 0.8, changeFrequency: "monthly" },
@@ -47,11 +49,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
+  const taxonRoutes: MetadataRoute.Sitemap = [
+    ...orders.map((o) => `${siteUrl}/orders/${o.slug}/`),
+    ...genera.map((g) => `${siteUrl}/genera/${g.slug}/`),
+  ].map((url) => ({ url, priority: 0.5 }))
+
   const collectionRoutes: MetadataRoute.Sitemap = [
     ...SEASONS.map((s) => `${siteUrl}/seasons/${s.key}/`),
     ...activeFeatureCollections.map((c) => `${siteUrl}/features/${c.slug}/`),
     ...comparisons.map((c) => `${siteUrl}/compare/${c.slug}/`),
   ].map((url) => ({ url, priority: 0.7, changeFrequency: "monthly" }))
 
-  return [...staticRoutes, ...columnRoutes, ...plantRoutes, ...familyRoutes, ...collectionRoutes]
+  return [...staticRoutes, ...columnRoutes, ...plantRoutes, ...familyRoutes, ...taxonRoutes, ...collectionRoutes]
 }

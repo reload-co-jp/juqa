@@ -635,7 +635,7 @@ export const plants: Plant[] = [
     japanese_name: "ウメ",
     scientific_name: "Prunus mume",
     family_id: 1,
-    genus: "サクラ属",
+    genus: "スモモ属",
     description: [
       "早春（1〜3月）に葉より先に白〜ピンクの花を咲かせる落葉小高木。中国原産で奈良時代以前に渡来。",
       "梅干し・梅酒・梅シロップなど食用として幅広く利用される。",
@@ -3064,7 +3064,7 @@ export const plants: Plant[] = [
     japanese_name: "ヤマボウシ",
     scientific_name: "Cornus kousa",
     family_id: 24,
-    genus: "ヤマボウシ属",
+    genus: "ミズキ属",
     description: [
       "山地に生える落葉高木。初夏に白い大きな総苞片（花弁に見える部分）が目立ち、秋に赤い球状の果実をつける。",
       "ハナミズキに似るが、花（総苞片）が尖るのが特徴。果実は食用になる。",
@@ -9802,7 +9802,7 @@ export const plants: Plant[] = [
     japanese_name: "ウド",
     scientific_name: "Aralia cordata",
     family_id: 41,
-    genus: "ウド属",
+    genus: "タラノキ属",
     description: [
       "山地の林縁や草地に生える大型の多年草で、草丈1〜2mになる。山菜の王様とも呼ばれる。",
       "春の若芽は独特の香りがあり、天ぷら・酢味噌和えなどで食べられる。",

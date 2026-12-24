@@ -3,6 +3,7 @@ import { FC, ReactNode } from "react"
 import Link from "next/link"
 import { permanentRedirect } from "next/navigation"
 import { plants, families, mergedPlantIds } from "lib/data"
+import { genusOfPlant, orderOfFamily } from "lib/taxonomy"
 import {
   Breadcrumbs,
   JsonLd,
@@ -155,6 +156,8 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
   }
   const similar = take(similarPlants(plant), 8)
   const genus = take(sameGenusPlants(plant), 4)
+  const genusPage = genusOfPlant(plant)
+  const order = orderOfFamily(plant.family_id)
   const familyAll = plants.filter((p) => p.family_id === plant.family_id && p.id !== plant.id)
   const sameFamily = take(familyAll, 4)
   const seasonColorMates = take(sameSeasonColorPlants(plant, shown), 4)
@@ -272,7 +275,7 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
               "科：不明"
             )}
             {" ・ "}
-            {plant.genus}
+            {genusPage ? <Link href={`/genera/${genusPage.slug}`}>{plant.genus}</Link> : plant.genus}
             {family && ` ・ ${family.classification}`}
           </p>
           <h1
@@ -342,7 +345,13 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
               {family && (
                 <InfoRow label="分類">
                   {family.classification} ・{" "}
-                  <Link href={`/families/${family.id}`}>{family.name}</Link> ・ {plant.genus}
+                  {order && (
+                    <>
+                      <Link href={`/orders/${order.slug}`}>{order.name}</Link> ・{" "}
+                    </>
+                  )}
+                  <Link href={`/families/${family.id}`}>{family.name}</Link> ・{" "}
+                  {genusPage ? <Link href={`/genera/${genusPage.slug}`}>{plant.genus}</Link> : plant.genus}
                 </InfoRow>
               )}
               {forms.length > 0 && <InfoRow label="形態">{[...forms, ...habit].join("・")}</InfoRow>}
@@ -484,6 +493,11 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
                   <Link href={`/families/${family.id}`}>{family.name}の特徴と植物一覧</Link>
                 </li>
               )}
+              {genusPage && (
+                <li>
+                  <Link href={`/genera/${genusPage.slug}`}>{plant.genus}の特徴と植物一覧</Link>
+                </li>
+              )}
               {seasons.map((s) => (
                 <li key={s.key}>
                   <Link href={`/seasons/${s.key}`}>{s.label}に咲く植物</Link>
@@ -519,7 +533,7 @@ const PlantDetailPage: FC<Props> = async ({ params }) => {
       )}
       {genus.length > 0 && (
         <Section labelledBy="genus-title">
-          <SectionHeading id="genus-title" title={`同じ${plant.genus}の植物`} />
+          <SectionHeading id="genus-title" title={`同じ${plant.genus}の植物`} {...(genusPage ? { href: `/genera/${genusPage.slug}`, more: `${plant.genus}の特徴` } : {})} />
           <PlantGrid plants={genus} listName="related_genus" small />
         </Section>
       )}

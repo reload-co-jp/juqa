@@ -94,6 +94,8 @@ const footerLinks: { title: string; links: { href: string; label: string }[] }[]
     links: [
       { href: "/plants", label: "植物一覧" },
       { href: "/families", label: "科から探す" },
+      { href: "/orders", label: "目の一覧" },
+      { href: "/genera", label: "属の一覧" },
       { href: "/seasons", label: "季節の植物" },
       { href: "/features", label: "特徴から探す" },
       { href: "/compare", label: "植物を比較する" },
