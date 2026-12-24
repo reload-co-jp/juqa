@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import React from "react"
 import { plants } from "lib/data/plant"
+import { plantThumb } from "lib/plants"
 import { publisher, siteUrl } from "lib/seo"
 import { Breadcrumbs } from "components/elements/layout"
 import { InArticleAd } from "components/elements/InArticleAd"
@@ -282,7 +283,7 @@ export const PlantCard = ({
         }}
       >
         <img
-          src={`/images/plants/thumbs/${plant.id}-0.webp`}
+          src={plantThumb(plant)}
           loading="lazy"
           width={80}
           height={80}
