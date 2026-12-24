@@ -187,7 +187,7 @@ export const orders: Order[] = [
     name: "ユリ目",
     scientific_name: "Liliales",
     group: "monocots",
-    family_ids: [22, 26],
+    family_ids: [22, 26, 113],
     description:
       "ユリやカタクリ、チューリップなど、花の美しい草本の多い目。かつてはネギやアヤメの仲間も含めたが、それらは現在キジカクシ目に置かれる。",
     characteristics: [

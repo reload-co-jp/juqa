@@ -6759,7 +6759,7 @@ export const plants: Plant[] = [
     id: 168,
     japanese_name: "チゴユリ",
     scientific_name: "Disporum smilacinum",
-    family_id: 27,
+    family_id: 113,
     genus: "チゴユリ属",
     description: [
       "春に山地の林床に咲く多年草。小さなユリに似た白い花が可憐で、「稚児のように小さいユリ」が名の由来。",
