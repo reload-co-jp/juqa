@@ -468,6 +468,9 @@ const Page = () => {
         <Link href="/columns" style={linkStyle}>
           コラム一覧へ →
         </Link>
+        <Link href="/columns/city-trees-flowers" style={linkStyle}>
+          関連コラム：市町村の木・花の傾向と、個性的な選び方 →
+        </Link>
         <Link href="/columns/tokyo-street-trees" style={linkStyle}>
           関連コラム：東京の街路樹と並木のおすすめスポット →
         </Link>
