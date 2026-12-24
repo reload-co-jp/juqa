@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Breadcrumbs, JsonLd, LinkCard, PageIntro, Section, SectionHeading } from "components/elements/layout"
 import { activeFeatureCollections, comparisons, featurePlants } from "lib/collections"
-import { families, plants } from "lib/data"
+import { families, genera, orders, plants } from "lib/data"
 import { SEASONS } from "lib/plants"
 import { siteUrl } from "lib/seo"
 
@@ -22,6 +22,8 @@ const ways = [
   { href: "/plants", icon: "🔤", title: "名前から探す", description: `和名・学名・属名・科名で${plants.length}種を検索。花の色や開花時期で絞り込めます。` },
   { href: "/features", icon: "🍂", title: "特徴から探す", description: "花の色・実・紅葉・常緑樹など、見た目の特徴ごとの一覧。" },
   { href: "/families", icon: "🌳", title: "科から探す", description: `${families.length}科を系統順に整理。仲間ごとの共通点がわかります。` },
+  { href: "/orders", icon: "🌲", title: "目から探す", description: `科より大きなまとまりの${orders.length}目。植物どうしの遠近がわかります。` },
+  { href: "/genera", icon: "🌱", title: "属から探す", description: `科より細かいまとまりの${genera.length}属。よく似た仲間を調べられます。` },
   { href: "/seasons", icon: "🌸", title: "季節から探す", description: "春・夏・秋・冬に花を咲かせる植物。" },
   { href: "/gallery", icon: "📷", title: "写真から探す", description: "花・葉・実の写真を眺めて図鑑へ。" },
   { href: "/guide", icon: "🧭", title: "見分け方ガイド", description: "質問に「はい・いいえ」で答えて科を絞り込む。" },

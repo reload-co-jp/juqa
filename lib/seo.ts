@@ -1,5 +1,5 @@
 import { columns } from "lib/columns"
-import { families, plants } from "lib/data"
+import { families, genera, orders, plants } from "lib/data"
 import { bloomSeasons } from "lib/plants"
 
 export const siteUrl = "https://juqa.reload.co.jp"
@@ -95,6 +95,8 @@ export const llmsTxt = () => {
 - [ホーム](${siteUrl}/): サイトトップ
 - [植物一覧](${siteUrl}/plants/): ${plants.length}種の植物を科・タグ・キーワードで絞り込み検索できる一覧
 - [科一覧](${siteUrl}/families/): ${families.length}科の特徴と所属植物の一覧
+- [目一覧](${siteUrl}/orders/): ${orders.length}目の特徴と所属する科の一覧
+- [属一覧](${siteUrl}/genera/): ${genera.length}属の特徴と所属植物の一覧
 - [見分けガイド](${siteUrl}/guide/): 花の色・葉の形などから植物を絞り込む決定木ガイド
 - [クイズ](${siteUrl}/quiz/): 植物の知識を試すクイズ
 - [写真クイズ](${siteUrl}/quiz/photo/): 写真から植物を当てるクイズ
@@ -154,6 +156,19 @@ export const llmsFullTxt = () => {
     })
     .join("\n")
 
+  const taxonLines = (path: string, list: (Order | Genus)[]) =>
+    list
+      .map(
+        (t) => `## ${t.name}
+
+- URL: ${siteUrl}/${path}/${t.slug}/
+- 学名: ${t.scientific_name}
+- 解説: ${t.description}
+- 特徴: ${t.characteristics.join("、")}
+`,
+      )
+      .join("\n")
+
   const columnLines = columns
     .map(
       (column) => `- [${column.title}](${siteUrl}${column.href}/): ${column.description} タグ: ${column.tags.join("、")}`,
@@ -177,6 +192,14 @@ ${plantLines}
 # 科
 
 ${familyLines}
+
+# 目
+
+${taxonLines("orders", orders)}
+
+# 属
+
+${taxonLines("genera", genera)}
 
 # コラム
 

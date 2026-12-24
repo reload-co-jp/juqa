@@ -11,10 +11,12 @@ import {
   SectionHeading,
 } from "components/elements/layout"
 import { PlantGrid } from "components/elements/PlantCard"
+import { GenusList, TaxonPath } from "components/elements/Taxonomy"
 import { columns } from "lib/columns"
 import { SEASONS } from "lib/plants"
 import { color, radius } from "lib/theme"
 import { clampDescription } from "lib/utils"
+import { generaOfFamily, orderOfFamily } from "lib/taxonomy"
 import { familyAioSummaryText, listOgImages, publisher, siteUrl } from "lib/seo"
 
 export function generateStaticParams() {
@@ -83,6 +85,8 @@ const FamilyDetailPage: FC<Props> = async ({ params }) => {
   const familyPlants = plants.filter((p) => p.family_id === family.id)
   const pageUrl = `${siteUrl}/families/${family.id}/`
   const aioSummary = familyAioSummaryText(family, familyPlants)
+  const order = orderOfFamily(family.id)
+  const familyGenera = generaOfFamily(family.id)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,6 +110,16 @@ const FamilyDetailPage: FC<Props> = async ({ params }) => {
         description: family.description,
         url: pageUrl,
         taxonRank: "https://www.wikidata.org/entity/Q35409",
+        ...(order
+          ? {
+              parentTaxon: {
+                "@type": "Taxon",
+                name: order.name,
+                scientificName: order.scientific_name,
+                url: `${siteUrl}/orders/${order.slug}/`,
+              },
+            }
+          : {}),
         additionalProperty: [
           {
             "@type": "PropertyValue",
@@ -123,11 +137,11 @@ const FamilyDetailPage: FC<Props> = async ({ params }) => {
             value: String(familyPlants.length),
           },
         ],
-        childTaxon: familyPlants.map((p) => ({
+        childTaxon: familyGenera.map((g) => ({
           "@type": "Taxon",
-          name: p.japanese_name,
-          scientificName: p.scientific_name,
-          url: `${siteUrl}/plants/${p.id}/`,
+          name: g.name,
+          scientificName: g.scientific_name,
+          url: `${siteUrl}/genera/${g.slug}/`,
         })),
       },
       {
@@ -167,7 +181,9 @@ const FamilyDetailPage: FC<Props> = async ({ params }) => {
         ]}
         currentUrl={pageUrl}
       />
-      <PageIntro eyebrow={`${family.classification} ・ FAMILY`} title={`${family.name}の特徴と植物一覧`} lead={family.description} />
+      <PageIntro eyebrow={`${family.classification} ・ FAMILY`} title={`${family.name}の特徴と植物一覧`} lead={family.description}>
+        <TaxonPath order={order} family={family} />
+      </PageIntro>
 
       <div className="split split--wide" style={{ marginBottom: "1rem" }}>
         <div style={{ background: color.surface, border: `1px solid ${color.border}`, borderRadius: radius.lg, padding: "1.5rem" }}>
@@ -195,6 +211,11 @@ const FamilyDetailPage: FC<Props> = async ({ params }) => {
           </p>
         </div>
       </div>
+
+      <Section labelledBy="family-genera">
+        <SectionHeading id="family-genera" title={`${family.name}の属（${familyGenera.length}属）`} href="/genera" more="属の一覧" />
+        <GenusList genera={familyGenera} />
+      </Section>
 
       <Section labelledBy="family-plants">
         <SectionHeading id="family-plants" title={`${family.name}の植物（${familyPlants.length}種）`} />

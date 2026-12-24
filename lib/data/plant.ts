@@ -635,7 +635,7 @@ export const plants: Plant[] = [
     japanese_name: "ウメ",
     scientific_name: "Prunus mume",
     family_id: 1,
-    genus: "サクラ属",
+    genus: "スモモ属",
     description: [
       "早春（1〜3月）に葉より先に白〜ピンクの花を咲かせる落葉小高木。中国原産で奈良時代以前に渡来。",
       "梅干し・梅酒・梅シロップなど食用として幅広く利用される。",
@@ -3064,7 +3064,7 @@ export const plants: Plant[] = [
     japanese_name: "ヤマボウシ",
     scientific_name: "Cornus kousa",
     family_id: 24,
-    genus: "ヤマボウシ属",
+    genus: "ミズキ属",
     description: [
       "山地に生える落葉高木。初夏に白い大きな総苞片（花弁に見える部分）が目立ち、秋に赤い球状の果実をつける。",
       "ハナミズキに似るが、花（総苞片）が尖るのが特徴。果実は食用になる。",
@@ -6759,7 +6759,7 @@ export const plants: Plant[] = [
     id: 168,
     japanese_name: "チゴユリ",
     scientific_name: "Disporum smilacinum",
-    family_id: 27,
+    family_id: 113,
     genus: "チゴユリ属",
     description: [
       "春に山地の林床に咲く多年草。小さなユリに似た白い花が可憐で、「稚児のように小さいユリ」が名の由来。",
@@ -7862,12 +7862,12 @@ export const plants: Plant[] = [
     description: [
       "本州太平洋側の丘陵〜山地に多い落葉低木。葉が展開する前の春（3〜5月）に、淡紫紅色の花を枝先に咲かせる。",
       "名前の由来は枝先に3枚の葉が輪生状に集まることから。葉は菱形〜広卵形で先が尖り、縁に細毛がある。",
-      "雄しべは通常10本（ヤマツツジは5本）で、花柱とともに花冠から突き出る。",
+      "雄しべは5本で、花柱とともに花冠から突き出る。近縁のトウゴクミツバツツジなどは10本。",
     ],
     identification: [
       "春（3〜5月）に葉が出る前に淡紫紅色の漏斗形の花（径3〜4cm）を咲かせる",
       "枝先に3枚の葉が集まる（「三葉」の名の由来）",
-      "雄しべは10本（ヤマツツジの5本と区別点）",
+      "雄しべは5本（近縁のトウゴクミツバツツジは10本）",
       "葉は菱形〜広卵形で縁・裏面脈上に細毛がある",
     ],
     distribution: "本州（関東・中部・近畿の太平洋側）の丘陵〜山地",
@@ -9802,7 +9802,7 @@ export const plants: Plant[] = [
     japanese_name: "ウド",
     scientific_name: "Aralia cordata",
     family_id: 41,
-    genus: "ウド属",
+    genus: "タラノキ属",
     description: [
       "山地の林縁や草地に生える大型の多年草で、草丈1〜2mになる。山菜の王様とも呼ばれる。",
       "春の若芽は独特の香りがあり、天ぷら・酢味噌和えなどで食べられる。",
